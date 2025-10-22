@@ -1,0 +1,97 @@
+<?php
+
+namespace Secretwebmaster\WncmsContactForms\Services\Managers;
+
+use Wncms\Services\Managers\ModelManager;
+use Secretwebmaster\WncmsContactForms\Models\ContactForm;
+use Illuminate\Database\Eloquent\Builder;
+
+class ContactFormManager extends ModelManager
+{
+    protected string $cacheKeyPrefix = 'wncms_contact_forms';
+    protected array|string $cacheTags = ['contact_forms'];
+
+    /**
+     * Return the model class handled by this manager.
+     */
+    public function getModelClass(): string
+    {
+        return ContactForm::class;
+    }
+
+    /**
+     * Build the query for contact forms listing.
+     *
+     * @param array $options
+     * @return Builder
+     */
+    protected function buildListQuery(array $options): Builder
+    {
+        $q = $this->query();
+
+        // Apply relations
+        $withs = $options['withs'] ?? ['options'];
+        $this->applyWiths($q, $withs);
+
+        // Apply where conditions
+        $wheres = $options['wheres'] ?? [];
+        $this->applyWhereConditions($q, $wheres);
+
+        // Apply filters
+        if (!empty($options['ids'])) {
+            $this->applyIds($q, 'id', $options['ids']);
+        }
+
+        // Keyword search on title or description
+        if (!empty($options['keywords'])) {
+            $this->applyKeywordFilter($q, $options['keywords'], ['title', 'description']);
+        }
+
+        // Ordering
+        $order = $options['order'] ?? 'id';
+        $sequence = $options['sequence'] ?? 'desc';
+        $isRandom = $options['is_random'] ?? false;
+        $this->applyOrdering($q, $order, $sequence, $isRandom);
+
+        // Website scope (if multi-website mode)
+        $this->applyWebsiteId($q, $options['website_id'] ?? null);
+
+        return $q;
+    }
+
+    /**
+     * Render a contact form into HTML using its ID or slug.
+     *
+     * @param int|string|null $idOrSlug
+     * @param bool $hideTitle
+     * @return string|null
+     */
+    public function render(int|string|null $idOrSlug = null, bool $hideTitle = false): ?string
+    {
+        if (empty($idOrSlug)) {
+            return null;
+        }
+
+        $cacheKey = $this->getCacheKey(__METHOD__, ['idOrSlug' => $idOrSlug, 'hideTitle' => $hideTitle]);
+        $cacheTime = $this->getCacheTime();
+
+        $callback = function () use ($idOrSlug, $hideTitle) {
+            $contactForm = $this->get([
+                is_numeric($idOrSlug) ? 'id' : 'slug' => $idOrSlug,
+                'withs' => ['options'],
+            ]);
+
+            if (!$contactForm) {
+                return null;
+            }
+
+            // Render using the package’s view namespace
+            return view('wncms-contact-forms::frontend.contact_forms.render', [
+                'contactForm' => $contactForm,
+                'hideContactFormTitle' => $hideTitle,
+            ])->render();
+        };
+
+        return wncms()->cache()->remember($cacheKey, $cacheTime, $callback, $this->getCacheTag());
+    }
+}

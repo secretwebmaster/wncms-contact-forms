@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'contact_forms'            => 'Contact Forms',
+    'contact_form'             => 'Contact Form',
+    'contact_form_option'      => 'Form Field Option',
+    'contact_form_options'     => 'Form Field Options',
+    'contact_form_submission'  => 'Submission',
+    'contact_form_submissions' => 'Submissions',
+    'management'               => 'Management',
+    'name'                     => 'Name',
+    'type'                     => 'Type',
+    'display_name'             => 'Display Name',
+    'placeholder'              => 'Placeholder',
+    'default_value'            => 'Default Value',
+    'options'                  => 'Options',
+    'content'                  => 'Content',
+    'create_contact_form'      => 'Create Contact Form',
+    'edit_contact_form'        => 'Edit Contact Form',
+    'create_option'            => 'Create Option',
+    'edit_option'              => 'Edit Option',
+    'view_submission'          => 'View Submission',
+    'export_submissions'       => 'Export Submissions',
+    'successfully_submitted'   => 'Your message has been submitted successfully.',
+];

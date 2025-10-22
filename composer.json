@@ -1,0 +1,34 @@
+{
+    "name": "secretwebmaster/wncms-contact-forms",
+    "description": "Contact form management package for WNCMS (Laravel-based CMS).",
+    "type": "library",
+    "keywords": [
+        "wncms",
+        "contact",
+        "form",
+        "submission",
+        "laravel",
+        "cms"
+    ],
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Secretwebmaster\\WncmsContactForms\\": "src/",
+            "Secretwebmaster\\WncmsContactForms\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Secretwebmaster\\WncmsContactForms\\Providers\\ContactFormsServiceProvider"
+            ]
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "secretwebmaster/wncms-core": "^6.0",
+        "maatwebsite/excel": "^3.1"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
