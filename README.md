@@ -28,8 +28,12 @@ composer require secretwebmaster/wncms-contact-forms
 ## Integration
 
 The package automatically registers when WNCMS loads.
-To render a contact form in your Blade view:
+render() accept contact form model id as parameter
 
+To render a contact form in your Blade view:
 ```blade
+{!! wncms()->package('wncms-contact-forms')->contact_form()->render($contactFormId) !!}
 {!! wncms()->package('wncms-contact-forms')->contact_form()->render(1) !!}
+{!! wncms()->package('wncms-contact-forms')->contact_form()->render(99) !!}
+{!! wncms()->package('wncms-contact-forms')->contact_form()->render(1234) !!}
 ```
