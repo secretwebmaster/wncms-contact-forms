@@ -5,6 +5,7 @@ namespace Secretwebmaster\WncmsContactForms\Services\Managers;
 use Wncms\Services\Managers\ModelManager;
 use Secretwebmaster\WncmsContactForms\Models\ContactForm;
 use Illuminate\Database\Eloquent\Builder;
+use Secretwebmaster\WncmsContactForms\Resources\ContactFormResource;
 
 class ContactFormManager extends ModelManager
 {
@@ -93,5 +94,29 @@ class ContactFormManager extends ModelManager
         };
 
         return wncms()->cache()->remember($cacheKey, $cacheTime, $callback, $this->getCacheTag());
+    }
+
+    /**
+     * Get the contact form resource for frontend rendering or API usage.
+     *
+     * @param int|string|null $idOrSlug
+     * @return ContactFormResource|null
+     */
+    public function resource(int|string|null $idOrSlug = null): ?array
+    {
+        if (empty($idOrSlug)) {
+            return null;
+        }
+
+        $contactForm = $this->get([
+            is_numeric($idOrSlug) ? 'id' : 'slug' => $idOrSlug,
+            'withs' => ['options'],
+        ]);
+
+        if (!$contactForm) {
+            return null;
+        }
+
+        return (new ContactFormResource($contactForm))->data();
     }
 }
