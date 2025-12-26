@@ -23,11 +23,11 @@ class ContactFormsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $basePath = __DIR__ . '/../../';
         // Load resources
-        $this->loadMigrationsFrom(__DIR__ . '/../../database/migrations');
-        $this->loadViewsFrom(__DIR__ . '/../../resources/views', 'wncms-contact-forms');
-        $this->loadTranslationsFrom(__DIR__ . '/../lang', 'wncms-contact-forms');
-
+        $this->loadMigrationsFrom($basePath . 'database/migrations');
+        $this->loadViewsFrom($basePath . 'resources/views', 'wncms-contact-forms');
+        $this->loadTranslationsFrom($basePath . 'lang', 'wncms-contact-forms');
         // Load all available route files
         foreach (['web', 'api'] as $file) {
             $path = __DIR__ . "/../../routes/{$file}.php";
@@ -38,7 +38,7 @@ class ContactFormsServiceProvider extends ServiceProvider
 
         // Register this package into WNCMS core
         wncms()->registerPackage('wncms-contact-forms', [
-            'base' => __DIR__ . '/../../',
+            'base' => $basePath,
 
             'info' => [
                 'name' => [
