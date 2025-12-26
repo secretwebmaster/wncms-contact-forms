@@ -8,7 +8,7 @@ use Wncms\Http\Controllers\Backend\BackendController;
 class ContactFormOptionController extends BackendController
 {
     protected string $modelClass = \Secretwebmaster\WncmsContactForms\Models\ContactFormOption::class;
-    protected array $cacheTags = ['contact_form_options'];
+    protected array $cacheTags = ['contact_forms', 'contact_form_options'];
     protected string $singular = 'contact_form_option';
     protected string $plural = 'contact_form_options';
 
