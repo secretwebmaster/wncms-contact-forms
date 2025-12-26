@@ -105,8 +105,8 @@
                             <td>{{ $contact_form->description }}</td>
                             <td>
                                 <div class="input-group w-300px">
-                                    <input type="text" class="form-control form-control-sm" value="$wncms->contact_form()->render(contactFormId:{{ $contact_form->id }})">
-                                    <button class="btn btn-sm btn-primary fw-bold" btn-copy-to-clipboard data-original-text="@lang('wncms::word.copy')" data-copied-text="@lang('wncms::word.copied')" data-value="$wncms->contact_form()->render(contactFormId:{{ $contact_form->id }})">@lang('wncms::word.copy')</button>
+                                    <input type="text" class="form-control form-control-sm" value="wncms()->package('wncms-contact-forms')->render(idOrSlug:{{ $contact_form->id }})">
+                                    <button class="btn btn-sm btn-primary fw-bold" btn-copy-to-clipboard data-original-text="@lang('wncms::word.copy')" data-copied-text="@lang('wncms::word.copied')" data-value="wncms()->package('wncms-contact-forms')->render(idOrSlug:{{ $contact_form->id }})">@lang('wncms::word.copy')</button>
                                 </div>
                             </td>
                             <td>{{ $contact_form->remark }}</td>
