@@ -7,6 +7,7 @@ use Wncms\Http\Controllers\Backend\BackendController;
 use Maatwebsite\Excel\Facades\Excel;
 use Secretwebmaster\WncmsContactForms\Exports\ContactFormSubmissionExport;
 use Secretwebmaster\WncmsContactForms\Jobs\ContactFormSubmissionNotification;
+use Secretwebmaster\WncmsContactForms\Models\ContactFormOption;
 
 class ContactFormSubmissionController extends BackendController
 {
@@ -23,7 +24,17 @@ class ContactFormSubmissionController extends BackendController
         $q = $this->modelClass::query();
 
         if ($request->keyword) {
-            $q->where('content', 'like', "%{$request->keyword}%");
+            $q->where(function ($subq) use ($request) {
+                $keywords = explode(",", $request->keyword);
+                foreach ($keywords as $keyword) {
+                    if (strpos($keyword, '=') !== false) {
+                        [$key, $value] = explode('=', $keyword, 2);
+                        $subq->orWhere("content->{$key}", 'like', "%{$value}%");
+                    } else {
+                        $subq->orWhere('content', 'like', "%{$keyword}%");
+                    }
+                }
+            });
         }
 
         if ($request->order && in_array($request->order, $this->modelClass::ORDERS ?? [])) {
@@ -36,16 +47,26 @@ class ContactFormSubmissionController extends BackendController
 
         // Collect all keys appearing in the JSON content
         $allKeys = collect();
+
         foreach ($submissions as $submission) {
             $allKeys = $allKeys->merge(array_keys($submission->content ?? []));
         }
 
-        $allKeys = $allKeys->unique()->sort();
+        $allKeys = $allKeys->unique()->toArray();
+
+        $allKeysWithNames = ContactFormOption::whereIn('name', $allKeys)
+            ->get()
+            ->mapWithKeys(function ($option) {
+                return [
+                    $option->name => $option->display_name,
+                ];
+            })
+            ->sortBy(fn($displayName) => $displayName);
 
         return $this->view('wncms-contact-forms::backend.contact_form_submissions.index', [
             'page_title'                => wncms_model_word('contact_form_submission', 'management'),
             'contact_form_submissions'  => $submissions,
-            'allKeys'                   => $allKeys,
+            'allKeysWithNames'          => $allKeysWithNames,
             'orders'                    => $this->modelClass::ORDERS ?? ['id', 'created_at'],
         ]);
     }
