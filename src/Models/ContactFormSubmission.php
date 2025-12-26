@@ -9,6 +9,10 @@ class ContactFormSubmission extends BaseModel
 {
     use HasFactory;
 
+    public static $packageId = 'wncms-contact-forms';
+
+    public static $modelKey = 'contact_form_submission';
+
     protected $guarded = [];
     
     protected $casts = [

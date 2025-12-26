@@ -11,6 +11,10 @@ class ContactFormOption extends BaseModel
     use HasFactory;
     use HasTranslations;
 
+    public static $packageId = 'wncms-contact-forms';
+
+    public static $modelKey = 'contact_form_option';
+
     protected $guarded = [];
 
     public const ICONS = [
@@ -35,6 +39,8 @@ class ContactFormOption extends BaseModel
         'country',
         'city',
         'language',
+
+        'captcha',
     ];
 
     protected $translatable = ['display_name','placeholder','default_value','options'];

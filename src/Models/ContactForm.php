@@ -11,9 +11,13 @@ class ContactForm extends BaseModel
     use HasFactory;
     use HasTranslations;
 
+    public static $packageId = 'wncms-contact-forms';
+
+    public static $modelKey = 'contact_form';
+
     protected $guarded = [];
 
-    protected $translatable = ['title','description'];
+    protected $translatable = ['title', 'description'];
 
     public function options()
     {
@@ -25,11 +29,11 @@ class ContactForm extends BaseModel
         $systemKeys = [
             'current_url',
         ];
-        
-        if(in_array($fieldName, $systemKeys)){
+
+        if (in_array($fieldName, $systemKeys)) {
             return __('wncms::word.' . $fieldName);
         }
-
+        
         return $this->options->where('name', $fieldName)->first()?->display_name ?? $fieldName;
     }
 }
