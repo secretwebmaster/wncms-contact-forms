@@ -1,0 +1,57 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Composer
+/vendor/
+composer.lock
+
+# Laravel cache / runtime (packages should not ship runtime data)
+/bootstrap/cache/*.php
+/storage/
+storage/*.key
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# PHPUnit / Pest
+.phpunit.result.cache
+.phpunit.cache
+coverage/
+.clover.xml
+
+# Node (if package has frontend assets)
+/node_modules/
+npm-debug.log
+yarn.lock
+pnpm-lock.yaml
+
+# Build / dist artifacts (if generated)
+/dist/
+/build/
+/public/build/
+
+# Temporary
+/tmp/
+temp/
+.cache/
+
+# Packagist / release helpers
+/.php-cs-fixer.cache
+/.phpstan.cache
+/.psalm.cache
+
+# Custom
+diff.txt
