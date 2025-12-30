@@ -32,6 +32,12 @@ class ContactFormSubmission extends BaseModel
         // 'index',
     ];
 
+    public const STATUSES = [
+        'read',
+        'unread',
+        'replied',
+    ];
+
     public function contact_form()
     {
         return $this->belongsTo(wncms()->getModelClass('contact_form'));

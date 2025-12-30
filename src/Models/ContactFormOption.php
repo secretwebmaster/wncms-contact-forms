@@ -43,11 +43,20 @@ class ContactFormOption extends BaseModel
         'captcha',
     ];
 
-    protected $translatable = ['display_name','placeholder','default_value','options'];
+    protected $translatable = ['display_name', 'placeholder', 'default_value', 'options'];
 
     public function contact_form()
     {
         return $this->belongsToMany(wncms()->getModelClass('contact_form'), 'contact_form_option_relationship', 'option_id', 'form_id');
     }
 
+    public function contact_forms()
+    {
+        return $this->belongsToMany(
+            wncms()->getModelClass('contact_form'),
+            'contact_form_option_relationship',
+            'option_id',
+            'form_id'
+        );
+    }
 }
