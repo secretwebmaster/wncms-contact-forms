@@ -98,6 +98,7 @@
                                 <a class="btn btn-sm btn-dark fw-bold px-2 py-1" href="{{ route('contact_forms.edit' , $contact_form) }}">@lang('wncms::word.edit')</a>
                                 <a class="btn btn-sm btn-info fw-bold px-2 py-1" href="{{ route('contact_forms.clone' , $contact_form) }}">@lang('wncms::word.clone')</a>
                                 @include('wncms::backend.parts.modal_delete' , ['model'=>$contact_form , 'route' => route('contact_forms.destroy' , $contact_form), 'btn_class' => 'px-2 py-1'])
+                                <a class="btn btn-sm btn-success fw-bold px-2 py-1" href="{{ route('contact_form_submissions.index' , ['keyword' => "contact_form_id={$contact_form->id}"]) }}">@lang('wncms::word.contact_form_submissions')</a>
                             </td>
                             <td>{{ $contact_form->id }}</td>
                             <td>{{ $contact_form->name }}</td>
@@ -105,8 +106,8 @@
                             <td>{{ $contact_form->description }}</td>
                             <td>
                                 <div class="input-group w-300px">
-                                    <input type="text" class="form-control form-control-sm" value="wncms()->package('wncms-contact-forms')->render(idOrSlug:{{ $contact_form->id }})">
-                                    <button class="btn btn-sm btn-primary fw-bold" btn-copy-to-clipboard data-original-text="@lang('wncms::word.copy')" data-copied-text="@lang('wncms::word.copied')" data-value="wncms()->package('wncms-contact-forms')->render(idOrSlug:{{ $contact_form->id }})">@lang('wncms::word.copy')</button>
+                                    <input type="text" class="form-control form-control-sm" value="wncms()->package('wncms-contact-forms')->render(['id' => {{ $contact_form->id }}])">
+                                    <button class="btn btn-sm btn-primary fw-bold" btn-copy-to-clipboard data-original-text="@lang('wncms::word.copy')" data-copied-text="@lang('wncms::word.copied')" data-value="wncms()->package('wncms-contact-forms')->render(['id' => {{ $contact_form->id }}])">@lang('wncms::word.copy')</button>
                                 </div>
                             </td>
                             <td>{{ $contact_form->remark }}</td>

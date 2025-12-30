@@ -100,7 +100,10 @@
         </div>
     </div>
     
-    {{-- {{ $contact_form_option->withQueryString()->links() }} --}}
+    {{-- Pagination --}}
+    <div class="mt-5">
+        {{ $contact_form_options->withQueryString()->links() }}
+    </div>
 
 @endsection
 
