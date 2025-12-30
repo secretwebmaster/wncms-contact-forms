@@ -1,3 +1,8 @@
+@php
+    $renderOptions = $renderOptions ?? [];
+    $captchaOptions = $renderOptions['captcha'] ?? [];
+@endphp
+
 <div id="wncms-contact-form-{{ $contactForm->id }}" class="wncms-contact-form-wrapper">
 
     @if (empty($hideContactFormTitle))
@@ -100,11 +105,16 @@
                                     name="{{ $option->name }}"
                                     class="wncms-contact-form-input form-control form-control-sm"
                                     placeholder="{{ $option->placeholder }}"
-                                    required>
+                                    @if ($option->pivot->is_required) required @endif>
+
+                                @php
+                                    $captchaUrl = route('frontend.contact_forms.captcha', $captchaOptions);
+                                @endphp
 
                                 <img
-                                    src="{{ route('frontend.contact_forms.captcha') }}"
-                                    onclick="const base = '{{ route('frontend.contact_forms.captcha') }}';this.src = base + (base.includes('?') ? '&' : '?') + '_=' + Date.now();"
+                                    src="{{ $captchaUrl }}"
+                                    data-base="{{ $captchaUrl }}"
+                                    onclick="this.src = this.dataset.base + (this.dataset.base.includes('?') ? '&' : '?') + '_=' + Date.now();"
                                     style="cursor:pointer;">
                             @break
                         @endswitch
@@ -139,8 +149,8 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        const wrapper = document.getElementById("wncms-contact-form-{{ $contactForm->id }}");
-        if (!wrapper) return;
+        // const wrapper = document.getElementById("wncms-contact-form-{{ $contactForm->id }}");
+        // if (!wrapper) return;
 
         const form = document.getElementById("contact_form_{{ $contactForm->id }}");
         if (!form) return;
@@ -239,10 +249,11 @@
                     });
 
                     // reload captcha if exists
-                    const captchaImg = form.querySelector('img[src*="contact-form/captcha"]');
+                    const captchaImg = form.querySelector('img[data-base]');
                     if (captchaImg) {
-                        const base = captchaImg.src.split('?')[0];
-                        captchaImg.src = base + '?_=' + Date.now();
+                        captchaImg.src = captchaImg.dataset.base +
+                            (captchaImg.dataset.base.includes('?') ? '&' : '?') +
+                            '_=' + Date.now();
                     }
 
                     if (typeof customSuccessAction === "function") customSuccessAction();
