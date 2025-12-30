@@ -31,7 +31,7 @@ class ContactFormOptionController extends BackendController
 
         $q->orderBy('id', 'desc');
 
-        $contactFormOptions = $q->paginate($request->page_size ?? 20);
+        $contactFormOptions = $q->paginate($request->page_size ?? 50);
 
         return $this->view('wncms-contact-forms::backend.contact_form_options.index', [
             'page_title'            => wncms_model_word('contact_form_option', 'management'),

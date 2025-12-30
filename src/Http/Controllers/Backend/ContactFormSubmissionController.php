@@ -30,6 +30,9 @@ class ContactFormSubmissionController extends BackendController
                     if (strpos($keyword, '=') !== false) {
                         [$key, $value] = explode('=', $keyword, 2);
                         $subq->orWhere("content->{$key}", 'like', "%{$value}%");
+                        if (in_array($key, ['id', 'contact_form_id'])) {
+                            $subq->orWhere($key, $value);
+                        }
                     } else {
                         $subq->orWhere('content', 'like', "%{$keyword}%");
                     }
@@ -64,10 +67,10 @@ class ContactFormSubmissionController extends BackendController
             ->sortBy(fn($displayName) => $displayName);
 
         return $this->view('wncms-contact-forms::backend.contact_form_submissions.index', [
-            'page_title'                => wncms_model_word('contact_form_submission', 'management'),
-            'contact_form_submissions'  => $submissions,
-            'allKeysWithNames'          => $allKeysWithNames,
-            'orders'                    => $this->modelClass::ORDERS ?? ['id', 'created_at'],
+            'page_title' => wncms_model_word('contact_form_submission', 'management'),
+            'contact_form_submissions' => $submissions,
+            'allKeysWithNames' => $allKeysWithNames,
+            'orders'  => $this->modelClass::ORDERS ?? ['id', 'created_at'],
         ]);
     }
 
@@ -84,8 +87,8 @@ class ContactFormSubmissionController extends BackendController
         }
 
         return $this->view('wncms-contact-forms::backend.contact_form_submissions.show', [
-            'page_title'               => wncms_model_word('contact_form_submission', 'management'),
-            'contact_form_submission'  => $submission,
+            'page_title' => wncms_model_word('contact_form_submission', 'management'),
+            'contact_form_submission' => $submission,
         ]);
     }
 
@@ -96,15 +99,15 @@ class ContactFormSubmissionController extends BackendController
     {
         $extension = $request->format ?? 'xlsx';
         $formats = [
-            'csv'    => \Maatwebsite\Excel\Excel::CSV,
-            'xlsx'   => \Maatwebsite\Excel\Excel::XLSX,
-            'xls'    => \Maatwebsite\Excel\Excel::XLS,
-            'tsv'    => \Maatwebsite\Excel\Excel::TSV,
-            'ods'    => \Maatwebsite\Excel\Excel::ODS,
-            'html'   => \Maatwebsite\Excel\Excel::HTML,
-            'mpdf'   => \Maatwebsite\Excel\Excel::MPDF,
+            'csv' => \Maatwebsite\Excel\Excel::CSV,
+            'xlsx' => \Maatwebsite\Excel\Excel::XLSX,
+            'xls' => \Maatwebsite\Excel\Excel::XLS,
+            'tsv' => \Maatwebsite\Excel\Excel::TSV,
+            'ods' => \Maatwebsite\Excel\Excel::ODS,
+            'html' => \Maatwebsite\Excel\Excel::HTML,
+            'mpdf' => \Maatwebsite\Excel\Excel::MPDF,
             'dompdf' => \Maatwebsite\Excel\Excel::DOMPDF,
-            'tcpdf'  => \Maatwebsite\Excel\Excel::TCPDF,
+            'tcpdf' => \Maatwebsite\Excel\Excel::TCPDF,
         ];
         $format = $formats[$extension] ?? \Maatwebsite\Excel\Excel::XLSX;
         $fileName = 'contact_form_data.' . $extension;
@@ -147,5 +150,41 @@ class ContactFormSubmissionController extends BackendController
             $fileName,
             $format
         );
+    }
+
+    public function edit($id)
+    {
+        $submission = $this->modelClass::find($id);
+        if (!$submission) {
+            return back()->withMessage(__('wncms::word.model_not_found', [
+                'model_name' => __('wncms::word.' . $this->singular),
+            ]));
+        }
+
+        return $this->view('wncms-contact-forms::backend.contact_form_submissions.edit', [
+            'page_title' => wncms_model_word('contact_form_submission', 'management'),
+            'contact_form_submission' => $submission,
+            'statuses' => wncms()->getModel('contact_form_submission')::STATUSES,
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $submission = $this->modelClass::find($id);
+        if (!$submission) {
+            return back()->withMessage(__('wncms::word.model_not_found', [
+                'model_name' => __('wncms::word.' . $this->singular),
+            ]));
+        }
+
+        $submission->update([
+            'status' => $request->status,
+            'reply' => $request->reply,
+            'remark' => $request->remark,
+        ]);
+
+        return back()->withMessage(__('wncms::word.successfully_updated', [
+            'model_name' => __('wncms::word.' . $this->singular),
+        ]));
     }
 }

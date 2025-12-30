@@ -36,6 +36,8 @@ Route::prefix('panel')
         // Contact Form Submissions
         Route::prefix('contact-form-submissions')->controller(ContactFormSubmissionController::class)->group(function () {
             Route::get('/', 'index')->name('contact_form_submissions.index')->middleware('can:contact_form_submission_index');
+            Route::get('/{id}/edit', 'edit')->name('contact_form_submissions.edit')->middleware('can:contact_form_submission_edit');
+            Route::patch('/{id}', 'update')->name('contact_form_submissions.update')->middleware('can:contact_form_submission_edit');
             Route::get('/{id}/show', 'show')->name('contact_form_submissions.show')->middleware('can:contact_form_submission_index');
             Route::get('/export/{type}', 'export')->name('contact_form_submissions.export')->middleware('can:contact_form_submission_index');
             Route::delete('/{id}', 'destroy')->name('contact_form_submissions.destroy')->middleware('can:contact_form_submission_delete');
