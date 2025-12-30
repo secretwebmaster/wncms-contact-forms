@@ -61,24 +61,47 @@ class ContactFormManager extends ModelManager
     }
 
     /**
-     * Render a contact form into HTML using its ID or slug.
+     * Render a contact form into HTML.
      *
-     * @param int|string|null $idOrSlug
-     * @param bool $hideTitle
+     * Supported options:
+     * - id
+     * - slug
+     * - idOrSlug
+     * - hide_title (bool)
+     * - captcha (array)
+     *
+     * @param array $option
      * @return string|null
      */
-    public function render(int|string|null $idOrSlug = null, bool $hideTitle = false): ?string
+    public function render(array $option = []): ?string
     {
-        if (empty($idOrSlug)) {
+        $option = array_merge([
+            'id' => null,
+            'slug' => null,
+            'idOrSlug' => null,
+            'hide_title' => false,
+        ], $option);
+
+        // resolve identifier (priority: id > slug > idOrSlug)
+        $identifier = $option['id']
+            ?? $option['slug']
+            ?? $option['idOrSlug'];
+
+        if (empty($identifier)) {
             return null;
         }
 
-        $cacheKey = $this->getCacheKey(__METHOD__, ['idOrSlug' => $idOrSlug, 'hideTitle' => $hideTitle]);
+        $cacheKey = $this->getCacheKey(__METHOD__, [
+            'identifier' => $identifier,
+            'option' => $option,
+        ]);
+
         $cacheTime = $this->getCacheTime();
 
-        $callback = function () use ($idOrSlug, $hideTitle) {
+        $callback = function () use ($identifier, $option) {
+
             $contactForm = $this->get([
-                is_numeric($idOrSlug) ? 'id' : 'slug' => $idOrSlug,
+                is_numeric($identifier) ? 'id' : 'slug' => $identifier,
                 'withs' => ['options'],
             ]);
 
@@ -86,15 +109,21 @@ class ContactFormManager extends ModelManager
                 return null;
             }
 
-            // Render using the package’s view namespace
             return view('wncms-contact-forms::frontend.contact_forms.render', [
                 'contactForm' => $contactForm,
-                'hideContactFormTitle' => $hideTitle,
+                'hideContactFormTitle' => (bool) $option['hide_title'],
+                'renderOptions' => $option,
             ])->render();
         };
 
-        return wncms()->cache()->remember($cacheKey, $cacheTime, $callback, $this->getCacheTag());
+        return wncms()->cache()->remember(
+            $cacheKey,
+            $cacheTime,
+            $callback,
+            $this->getCacheTag()
+        );
     }
+
 
     /**
      * Get the contact form resource for frontend rendering or API usage.
