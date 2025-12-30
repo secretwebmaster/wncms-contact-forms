@@ -62,6 +62,9 @@ $words = [
     'option_type_language' => 'Language',
     'option_type_captcha' => 'Captcha',
     'captcha_invalid' => 'Invalid captcha',
+    'reply' => 'Reply',
+    'reply_to_user' => 'Reply to User',
+    'internal_note' => 'Internal Note',
 ];
 
 $locale = basename(__DIR__);

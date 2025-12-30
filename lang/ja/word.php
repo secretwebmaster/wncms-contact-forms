@@ -62,6 +62,9 @@ $words = [
     'option_type_language' => '言語',
     'option_type_captcha' => '認証コード',
     'captcha_invalid' => '認証コードが無効です',
+    'reply' => '返信内容',
+    'reply_to_user' => 'ユーザーへの返信',
+    'internal_note' => '内部メモ',
 ];
 
 $locale = basename(__DIR__);
