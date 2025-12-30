@@ -184,6 +184,7 @@ class ContactFormsServiceProvider extends ServiceProvider
                 // Contact Form Submissions
                 'contact_form_submission_index',
                 'contact_form_submission_show',
+                'contact_form_submission_edit',
                 'contact_form_submission_delete',
                 'contact_form_submission_bulk_delete',
                 'contact_form_submission_export',
