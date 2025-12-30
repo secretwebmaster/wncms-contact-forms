@@ -89,19 +89,24 @@
                                 </div>
                             </th>
                             <th>@lang('wncms-contact-forms::word.action')</th>
-                            <th>@lang('wncms-contact-forms::word.id')</th>
-                            <th>@lang('wncms-contact-forms::word.status')</th>
-                            <th>@lang('wncms-contact-forms::word.contact_form_id')</th>
-                            <th>@lang('wncms-contact-forms::word.content')</th>
-                            @foreach ($allKeysWithNames as $key => $displayName)
-                                <th title="{{ $key }}">{{ $displayName }}</th>
-                            @endforeach
+                            <th title="id">@lang('wncms-contact-forms::word.id')</th>
+                            <th title="status">@lang('wncms-contact-forms::word.status')</th>
+                            <th title="contact_form_id">@lang('wncms-contact-forms::word.contact_form_id')</th>
+                            <th title="content">@lang('wncms-contact-forms::word.content')</th>
+                            <th title="reply">@lang('wncms-contact-forms::word.reply')</th>
+                            <th title="remark">@lang('wncms-contact-forms::word.remark')</th>
 
                             @if (request()->show_detail)
-                                <th>@lang('wncms-contact-forms::word.updated_at')</th>
+                                @foreach ($allKeysWithNames as $key => $displayName)
+                                    <th title="{{ $key }}">{{ $displayName }}</th>
+                                @endforeach
                             @endif
 
-                            <th>@lang('wncms-contact-forms::word.created_at')</th>
+                            @if (request()->show_detail)
+                                <th title="updated_at">@lang('wncms-contact-forms::word.updated_at')</th>
+                            @endif
+
+                            <th title="created_at">@lang('wncms-contact-forms::word.created_at')</th>
                         </tr>
                     </thead>
                     <tbody id="table_with_checks" class="fw-semibold text-gray-600 align-top">
@@ -140,6 +145,7 @@
                                         data-param-column="status"
                                         data-param-value="unread">@lang('wncms-contact-forms::word.mark_unread')</button>
 
+                                    <a class="btn btn-sm btn-dark fw-bold px-2 py-1" href="{{ route('contact_form_submissions.edit', $contact_form_submission) }}">@lang('wncms::word.edit')</a>
                                     @include('wncms::backend.parts.modal_delete', ['model' => $contact_form_submission, 'route' => route('contact_form_submissions.destroy', $contact_form_submission), 'btn_class' => 'px-2 py-1'])
                                 </td>
                                 <td>{{ $contact_form_submission->id }}</td>
@@ -199,19 +205,23 @@
                                         </div>
                                     </div>
                                 </td>
+                                <td class="mw-300px text-truncate" title="{{ $contact_form_submission->reply }}">{{ $contact_form_submission->reply }}</td>
+                                <td class="mw-100px text-truncate" title="{{ $contact_form_submission->remark }}">{{ $contact_form_submission->remark }}</td>
 
-                                @foreach ($allKeysWithNames as $key => $displayName)
-                                    @php
-                                        $field_value = $contact_form_submission->content[$key] ?? '';
-                                    @endphp
-                                    <td class="mw-100px text-truncate" title="{{ $field_value }}">
-                                        @if (is_string($field_value) && str_contains($field_value, 'http'))
-                                            <a href="{{ wncms_add_https($field_value) }}" target="_blank">{{ $field_value }}</a>
-                                        @else
-                                            <span>{{ $field_value }}</span>
-                                        @endif
-                                    </td>
-                                @endforeach
+                                @if (request()->show_detail)
+                                    @foreach ($allKeysWithNames as $key => $displayName)
+                                        @php
+                                            $field_value = $contact_form_submission->content[$key] ?? '';
+                                        @endphp
+                                        <td class="mw-100px text-truncate" title="{{ $field_value }}">
+                                            @if (is_string($field_value) && str_contains($field_value, 'http'))
+                                                <a href="{{ wncms_add_https($field_value) }}" target="_blank">{{ $field_value }}</a>
+                                            @else
+                                                <span>{{ $field_value }}</span>
+                                            @endif
+                                        </td>
+                                    @endforeach
+                                @endif
 
                                 @if (request()->show_detail)
                                     <td>{{ $contact_form_submission->updated_at }}</td>
