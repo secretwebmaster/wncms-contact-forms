@@ -62,6 +62,9 @@ $words = [
     'option_type_language' => '語言',
     'option_type_captcha' => '驗證碼',
     'captcha_invalid' => '驗證碼無效',
+    'reply' => '回覆內容',
+    'reply_to_user' => '回覆使用者',
+    'internal_note' => '內部備註',
 ];
 
 $locale = basename(__DIR__);
